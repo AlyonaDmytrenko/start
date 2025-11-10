@@ -1,0 +1,65 @@
+import type { Metadata } from "next";
+import { Nunito_Sans, Sora } from "next/font/google";
+import "normalize.css";
+import "./globals.css";
+
+// import AuthProvider from "@/components/AuthProvider/AuthProvider";
+
+const nunitoSans = Nunito_Sans({
+  variable: "--font-family-nunito", //в макеті --font-family
+  subsets: ["cyrillic"], //в макеті --second-family
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const sora = Sora({
+  variable: "--font-family-sora",
+  subsets: ["latin-ext"],
+  weight: ["400", "700"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Подорожники",
+  description: "Проєкт, створений для тих, хто живе подорожами",
+  openGraph: {
+    title: "Подорожники",
+    description:
+      "Вебсайт для тих хто живе подорожами і хоче ділитися враженнями",
+    url: "", //тут має бути посилання на задеплоєний проект
+    images: [
+      {
+        url: "https://ac.goit.global/fullstack/react/og-meta.jpg", //замінити картинку на картинку з макету
+        width: 1200,
+        height: 630,
+        alt: "Подорожники",
+      },
+    ],
+    type: "website",
+  },
+};
+
+export default function RootLayout({
+  children,
+  modal,
+}: Readonly<{
+  children: React.ReactNode;
+  modal: React.ReactNode;
+}>) {
+  return (
+    <html lang="ua">
+      <body className={`${nunitoSans.variable} ${sora.variable}`}>
+        {/* <TanStackProvider> */}
+          {/* <AuthProvider> */}
+          
+          <main>
+            {children}
+            {modal}
+          </main>
+      
+          {/* </AuthProvider> */}
+        {/* </TanStackProvider> */}
+      </body>
+    </html>
+  );
+}
