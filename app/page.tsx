@@ -1,15 +1,20 @@
 
+import css from "./page.module.css";
 import Join from "@/components/Join/Join";
-import { getUser } from "../lib/api/getUser";
 
-export default async function Page() {
-  const user = await getUser();
-  const isAuthenticated = !!user;
 
+
+export default function Page() {
   return (
+
     <main>
-      <Join isAuthenticated={isAuthenticated} />
+      <>
+        <section className={css.container}>
+          <Join isAuthenticated={isAuthenticated} />
+        </section>
+      </>
     </main>
+
   );
 }
 
